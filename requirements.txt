@@ -44,7 +44,7 @@ llvmlite==0.43.0
 lxml==5.4.0
 marshmallow==4.0.0
 mpmath==1.3.0
-multidict==6.0.4
+multidict>=6.0,<7
 mysql==0.0.3
 mysql-connector==2.2.9
 mysql-connector-python==9.0.0
