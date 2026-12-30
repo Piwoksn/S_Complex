@@ -26,7 +26,7 @@ jobs:
           print('Pillow', PIL.__version__)
           print('aiohttp', aiohttp.__version__)
           from django.conf import settings
-          settings.configure(DEBUG=True, SECRET_KEY='ci-only', INSTALLED_APPS=['django.contrib.contenttypes','django.contrib.auth','allauth','allauth.account','rest_framework'], DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':':memory:'}})
+          settings.configure(DEBUG=True, SECRET_KEY='ci-only', INSTALLED_APPS=['django.contrib.contenttypes','django.contrib.auth','allauth','allauth.account','rest_framework'], MIDDLEWARE=['django.contrib.sessions.middleware.SessionMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','allauth.account.middleware.AccountMiddleware'], DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':':memory:'}})
           django.setup()
           from django.core.management import call_command
           call_command('check')
